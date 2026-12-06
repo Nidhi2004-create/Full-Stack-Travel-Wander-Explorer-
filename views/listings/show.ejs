@@ -1,7 +1,7 @@
 <% layout("/layouts/boilerplate") %>
 <%
   const isOwner = currUser && listing.owner && listing.owner._id.equals(currUser._id);
-  const ownerName = listing.owner ? listing.owner.username : "WanderLust host";
+  const ownerName = listing.owner ? listing.owner.username : "Travel-WanderExplorer host";
 %>
 <script>
   const listing = <%- JSON.stringify({ geometry: listing.geometry, title: listing.title }).replace(/</g, "\\u003c") %>;
