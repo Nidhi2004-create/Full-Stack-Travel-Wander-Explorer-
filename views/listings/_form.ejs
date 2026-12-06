@@ -1,0 +1,49 @@
+<%# shared fields for new + edit. expects: listing (object or null), categories %>
+<%
+  const v = (k) => (listing && listing[k] !== undefined ? listing[k] : "");
+%>
+<div class="mb-3">
+  <label for="title" class="form-label fw-semibold">Title</label>
+  <input id="title" name="listing[title]" type="text" class="form-control" placeholder="Cozy cottage by the sea" value="<%= v('title') %>" required />
+  <div class="invalid-feedback">Please add a title.</div>
+</div>
+<div class="mb-3">
+  <label for="description" class="form-label fw-semibold">Description</label>
+  <textarea id="description" name="listing[description]" rows="4" class="form-control" placeholder="Tell guests what makes this place special" required><%= v('description') %></textarea>
+  <div class="invalid-feedback">Please add a description.</div>
+</div>
+<div class="mb-3">
+  <label for="imageInput" class="form-label fw-semibold">Photo <span class="text-muted fw-normal">(PNG, JPG or WEBP, max 5 MB)</span></label>
+  <% if (listing && listing.image && listing.image.url) { %>
+    <div class="mb-2"><img src="<%= listing.image.url %>" class="img-preview" alt="Current photo" id="currentImage" /></div>
+  <% } %>
+  <img id="imagePreview" class="img-preview d-none mb-2" alt="New photo preview" />
+  <input id="imageInput" name="listing[image]" type="file" accept="image/png,image/jpeg,image/webp" class="form-control" />
+</div>
+<div class="row">
+  <div class="col-md-4 mb-3">
+    <label for="price" class="form-label fw-semibold">Price per night (&#8377;)</label>
+    <input id="price" name="listing[price]" type="number" min="0" class="form-control" placeholder="1200" value="<%= v('price') %>" required />
+    <div class="invalid-feedback">Enter a valid price.</div>
+  </div>
+  <div class="col-md-8 mb-3">
+    <label for="category" class="form-label fw-semibold">Category</label>
+    <select id="category" name="listing[category]" class="form-select">
+      <% for (const c of categories) { %>
+        <option value="<%= c %>" <%= v('category') === c ? 'selected' : '' %>><%= c %></option>
+      <% } %>
+    </select>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-6 mb-3">
+    <label for="location" class="form-label fw-semibold">Location</label>
+    <input id="location" name="listing[location]" type="text" class="form-control" placeholder="Jaipur, Rajasthan" value="<%= v('location') %>" required />
+    <div class="invalid-feedback">Enter a location.</div>
+  </div>
+  <div class="col-md-6 mb-3">
+    <label for="country" class="form-label fw-semibold">Country</label>
+    <input id="country" name="listing[country]" type="text" class="form-control" placeholder="India" value="<%= v('country') %>" required />
+    <div class="invalid-feedback">Enter a country.</div>
+  </div>
+</div>

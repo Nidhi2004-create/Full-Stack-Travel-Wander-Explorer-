@@ -1,0 +1,81 @@
+<% layout("/layouts/boilerplate") %>
+<%
+  const icons = {
+    Trending: "fa-fire", Rooms: "fa-bed", Cities: "fa-city", Mountains: "fa-mountain",
+    Castles: "fa-chess-rook", Pools: "fa-person-swimming", Camping: "fa-campground",
+    Farms: "fa-tractor", Arctic: "fa-snowflake", Domes: "fa-igloo", Lakes: "fa-water", Beach: "fa-umbrella-beach"
+  };
+%>
+
+<% if (!q && !category) { %>
+<section class="hero">
+  <h1>Find your next stay</h1>
+  <p>Handpicked homes, cabins and villas from around the world.</p>
+</section>
+<% } %>
+
+<div class="filter-bar">
+  <div class="filters">
+    <a class="filter <%= !category ? 'active' : '' %>" href="/listings<%= q ? '?q=' + encodeURIComponent(q) : '' %>">
+      <i class="fa-solid fa-border-all"></i>All
+    </a>
+    <% for (const c of categories) { %>
+      <a class="filter <%= category === c ? 'active' : '' %>"
+         href="/listings?category=<%= c %><%= q ? '&q=' + encodeURIComponent(q) : '' %>">
+        <i class="fa-solid <%= icons[c] || 'fa-star' %>"></i><%= c %>
+      </a>
+    <% } %>
+  </div>
+  <div class="tax-toggle">
+    <div class="form-check form-switch m-0">
+      <input class="form-check-input" type="checkbox" role="switch" id="taxSwitch" />
+      <label class="form-check-label" for="taxSwitch">Show price with tax</label>
+    </div>
+  </div>
+</div>
+
+<% if (q || category) { %>
+  <p class="text-muted mt-2 mb-3">
+    <%= allListings.length %> result<%= allListings.length === 1 ? '' : 's' %>
+    <% if (q) { %> for "<b><%= q %></b>"<% } %>
+    <% if (category) { %> in <b><%= category %></b><% } %>
+    &middot; <a href="/listings">Clear</a>
+  </p>
+<% } %>
+
+<% if (allListings.length === 0) { %>
+  <div class="empty">
+    <i class="fa-solid fa-map-location-dot d-block"></i>
+    <h5>No stays found</h5>
+    <p>Try a different search or <a href="/listings/new">add the first listing</a>.</p>
+  </div>
+<% } else { %>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4 mt-1">
+  <% for (const listing of allListings) {
+       const ratings = listing.reviews.map(r => r.rating);
+       const avg = ratings.length ? (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1) : null;
+  %>
+  <div class="col">
+    <a href="/listings/<%= listing._id %>" class="listing-link">
+      <div class="listing-card">
+        <div class="thumb">
+          <img src="<%= listing.image.url %>" alt="<%= listing.title %>" loading="lazy" />
+          <% if (listing.category) { %><span class="chip"><%= listing.category %></span><% } %>
+        </div>
+        <div class="meta">
+          <div class="row1">
+            <span><%= listing.location %>, <%= listing.country %></span>
+            <% if (avg) { %><span class="rating-pill"><i class="fa-solid fa-star"></i> <%= avg %></span><% } %>
+          </div>
+          <div class="sub"><%= listing.title %></div>
+          <div class="price">
+            <b>&#8377;<%= listing.price.toLocaleString("en-IN") %></b> / night
+            <span class="tax-info d-none text-muted">&nbsp;+18% GST</span>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+  <% } %>
+</div>
+<% } %>

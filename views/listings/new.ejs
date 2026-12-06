@@ -1,0 +1,9 @@
+<% layout("/layouts/boilerplate") %>
+<div class="form-card">
+  <h2 class="mb-4">Add a new listing</h2>
+  <form method="POST" action="/listings" class="needs-validation" novalidate enctype="multipart/form-data">
+    <%- include("_form", { listing: null, categories }) %>
+    <button class="btn btn-brand">Create listing</button>
+    <a href="/listings" class="btn btn-ghost ms-2">Cancel</a>
+  </form>
+</div>

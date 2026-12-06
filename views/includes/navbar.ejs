@@ -1,0 +1,25 @@
+<nav class="navbar navbar-expand-lg wl-nav sticky-top">
+  <div class="container">
+    <a class="wl-brand" href="/listings"><i class="fa-regular fa-compass"></i>WanderLust</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <form class="wl-search mx-lg-auto" role="search" action="/listings" method="GET">
+        <input type="search" name="q" value="<%= typeof q !== 'undefined' ? q : '' %>" placeholder="Search destinations" aria-label="Search destinations" />
+        <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </form>
+      <div class="navbar-nav align-items-lg-center">
+        <a class="nav-link" href="/listings">Explore</a>
+        <a class="nav-link nav-cta" href="/listings/new"><i class="fa-solid fa-plus me-1"></i>Add listing</a>
+        <% if (!currUser) { %>
+          <a class="nav-link" href="/signup">Sign up</a>
+          <a class="nav-link" href="/login"><b>Log in</b></a>
+        <% } else { %>
+          <span class="nav-link disabled text-dark"><i class="fa-regular fa-user me-1"></i><%= currUser.username %></span>
+          <a class="nav-link" href="/logout">Log out</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
