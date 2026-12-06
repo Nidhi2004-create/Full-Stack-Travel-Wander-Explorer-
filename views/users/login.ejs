@@ -1,19 +1,25 @@
 <% layout("/layouts/boilerplate") %>
-<div class="auth-card">
-  <h2 class="mb-1">Welcome back</h2>
-  <p class="text-muted mb-4">Log in to add listings and reviews.</p>
-  <form action="/login" method="POST" class="needs-validation" novalidate>
-    <div class="mb-3">
-      <label for="username" class="form-label fw-semibold">Username</label>
-      <input name="username" id="username" type="text" class="form-control" required autofocus />
-      <div class="invalid-feedback">Enter your username.</div>
+<div class="login-bg" aria-hidden="true"></div>
+<div class="login-wrapper">
+  <div class="auth-card auth-glass">
+    <div class="auth-badge mb-3">
+      <i class="fa-regular fa-compass"></i> WanderLust
     </div>
-    <div class="mb-4">
-      <label for="password" class="form-label fw-semibold">Password</label>
-      <input name="password" id="password" type="password" class="form-control" required />
-      <div class="invalid-feedback">Enter your password.</div>
-    </div>
-    <button class="btn btn-brand w-100">Log in</button>
-  </form>
-  <p class="text-center text-muted mt-3 mb-0">New here? <a href="/signup"><b>Create an account</b></a></p>
+    <h2 class="mb-1">Welcome back</h2>
+    <p class="auth-subtitle mb-4">Log in to add listings, save stays, and write reviews.</p>
+    <form action="/login" method="POST" class="needs-validation" novalidate>
+      <div class="mb-3">
+        <label for="username" class="form-label fw-semibold">Username</label>
+        <input name="username" id="username" type="text" class="form-control auth-input" placeholder="Enter your username" required autofocus />
+        <div class="invalid-feedback">Enter your username.</div>
+      </div>
+      <div class="mb-4">
+        <label for="password" class="form-label fw-semibold">Password</label>
+        <input name="password" id="password" type="password" class="form-control auth-input" placeholder="Enter your password" required />
+        <div class="invalid-feedback">Enter your password.</div>
+      </div>
+      <button class="btn btn-brand w-100 py-2 fw-semibold">Log in</button>
+    </form>
+    <p class="text-center auth-footer mt-4 mb-0">New here? <a href="/signup"><b>Create an account</b></a></p>
+  </div>
 </div>
